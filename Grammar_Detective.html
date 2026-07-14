@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grammar Detective</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f7f7ff;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.card{background:#fff;padding:30px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.15);width:420px;text-align:center}
+h1{margin-top:0}
+#word{font-size:38px;color:#5b4bdb;margin:20px}
+button{display:block;width:100%;margin:8px 0;padding:12px;border:none;border-radius:10px;background:#ecebff;cursor:pointer;font-size:16px}
+button:hover{background:#d8d5ff}
+#result{font-weight:bold;margin:15px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🕵️ Grammar Detective</h1>
+<div>Classify the word!</div>
+<div id="word"></div>
+<div id="choices"></div>
+<div id="result"></div>
+<div>Score: <span id="score">0</span></div>
+</div>
+<script>
+const questions=[
+{w:"Teacher",a:"Common Noun"},
+{w:"Indonesia",a:"Proper Noun"},
+{w:"Milk",a:"Uncountable Noun"},
+{w:"Family",a:"Collective Noun"},
+{w:"Love",a:"Abstract Noun"},
+{w:"Chair",a:"Concrete Noun"},
+{w:"Quickly",a:"Adverb of Manner"},
+{w:"Yesterday",a:"Adverb of Time"},
+{w:"Outside",a:"Adverb of Place"},
+{w:"Always",a:"Adverb of Frequency"},
+{w:"Very",a:"Adverb of Degree"},
+{w:"Never",a:"Adverb of Negation"}
+];
+const options=["Common Noun","Proper Noun","Uncountable Noun","Collective Noun","Abstract Noun","Concrete Noun","Adverb of Manner","Adverb of Time","Adverb of Place","Adverb of Frequency","Adverb of Degree","Adverb of Negation"];
+let score=0,q;
+function next(){
+ document.getElementById("result").textContent="";
+ q=questions[Math.floor(Math.random()*questions.length)];
+ document.getElementById("word").textContent=q.w;
+ const c=document.getElementById("choices"); c.innerHTML="";
+ options.forEach(o=>{
+  let b=document.createElement("button");
+  b.textContent=o;
+  b.onclick=()=>{
+    if(o===q.a){score+=10;result.textContent="✅ Correct!";result.style.color="green";}
+    else{result.textContent="❌ Correct answer: "+q.a;result.style.color="crimson";}
+    scoreEl.textContent=score;
+    setTimeout(next,1000);
+  };
+  c.appendChild(b);
+ });
+}
+const result=document.getElementById("result");
+const scoreEl=document.getElementById("score");
+next();
+</script>
+</body>
+</html>
